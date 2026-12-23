@@ -1,6 +1,10 @@
 
 import 'package:flutter/material.dart';
 
+import 'data/chat_store.dart';
+import 'models/chat_message.dart';
+import 'widgets/message_bubble.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -98,72 +102,6 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-// MODEL DATA PESAN
-class ChatMessage {
-  final String text;
-  final String senderId;
-  final DateTime sentAt;
-
-  const ChatMessage({
-    required this.text,
-    required this.senderId,
-    required this.sentAt,
-  });
-}
-
-// PENYIMPANAN SEMENTARA PERCAKAPAN
-class ChatStore {
-  static final Map<String, List<ChatMessage>> _conversations = {};
-
-  // Mengambil percakapan berdasarkan ID kontak
-  static List<ChatMessage> messagesFor({
-    required String contactId,
-    required String currentUserId,
-  }) {
-    return _conversations.putIfAbsent(
-      contactId,
-      () => [
-        ChatMessage(
-          text: 'Bro, apa kabar?',
-          senderId: contactId,
-          sentAt: DateTime.now().subtract(
-            const Duration(minutes: 10),
-          ),
-        ),
-        ChatMessage(
-          text: 'Baik bro, lu sendiri gimana?',
-          senderId: currentUserId,
-          sentAt: DateTime.now().subtract(
-            const Duration(minutes: 8),
-          ),
-        ),
-        ChatMessage(
-          text: 'Alhamdulillah baik juga!',
-          senderId: contactId,
-          sentAt: DateTime.now().subtract(
-            const Duration(minutes: 5),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // Mengambil pesan terakhir
-  static ChatMessage? latestMessageFor({
-    required String contactId,
-    required String currentUserId,
-  }) {
-    final messages = messagesFor(
-      contactId: contactId,
-      currentUserId: currentUserId,
-    );
-
-    if (messages.isEmpty) return null;
-
-    return messages.last;
-  }
-}
-
 // HALAMAN DAFTAR OBROLAN
 class ChatListPage extends StatefulWidget {
   const ChatListPage({super.key});
@@ -173,7 +111,6 @@ class ChatListPage extends StatefulWidget {
 }
 
 class _ChatListPageState extends State<ChatListPage> {
-
   final String _currentUserId = 'fajar_001';
 
   // Mengubah waktu menjadi format jam dan menit
@@ -250,7 +187,6 @@ class _ChatListPageState extends State<ChatListPage> {
             Colors.deepPurple,
           ),
           const Divider(height: 1),
-
           _contactTile(
             context,
             'Budi',
@@ -259,7 +195,6 @@ class _ChatListPageState extends State<ChatListPage> {
             Colors.teal,
           ),
           const Divider(height: 1),
-
           _contactTile(
             context,
             'Rina',
@@ -268,61 +203,6 @@ class _ChatListPageState extends State<ChatListPage> {
             Colors.orange,
           ),
         ],
-      ),
-    );
-  }
-}
-
-// PENYIMPANAN SEMENTARA PERCAKAPAN
-// ChatStore sudah didefinisikan di atas.
-
-// WIDGET GELEMBUNG PESAN
-class MessageBubble extends StatelessWidget {
-  final ChatMessage message;
-  final bool isMe;
-
-  const MessageBubble({
-    super.key,
-    required this.message,
-    required this.isMe,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final hour = message.sentAt.hour.toString().padLeft(2, '0');
-    final minute = message.sentAt.minute.toString().padLeft(2, '0');
-
-    return Align(
-      alignment: isMe
-          ? Alignment.centerRight
-          : Alignment.centerLeft,
-      child: Container(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.75,
-        ),
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: isMe
-              ? Colors.deepPurple.shade100
-              : Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(message.text),
-            const SizedBox(height: 4),
-            Text(
-              '$hour:$minute',
-              style: TextStyle(
-                fontSize: 10,
-                color: Colors.grey.shade700,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -430,7 +310,6 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
               },
             ),
           ),
-
           Container(
             padding: const EdgeInsets.all(12),
             color: Colors.white,
