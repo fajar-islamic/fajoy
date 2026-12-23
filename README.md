@@ -1,17 +1,48 @@
-# fajoy
 
-A new Flutter project.
+# Fajoy
 
-## Getting Started
+Fajoy - Mobile Communication Application built with Flutter.
 
-This project is a starting point for a Flutter application.
+## About
 
-A few resources to get you started if this is your first Flutter project:
+Fajoy is a mobile communication application developed as
+a final project for the Mobile Application course.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The project aims to build a messaging application with
+its own identity and user experience.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Current Development
+
+Features currently being developed:
+
+- Home page
+- Chat list
+- Chat room
+- Message input and sending (local prototype)
+- Message timestamps
+- Temporary conversation storage
+
+## Technology
+
+- Flutter
+- Dart
+- Git and GitHub
+
+Additional technologies for backend, database, and
+notifications will be introduced during development.
+
+## Project Status
+
+Currently under development.
+
+## How to Run
+
+1. Install Flutter SDK.
+2. Clone this repository.
+3. Open the project folder.
+4. Run:
+
+```bash
+flutter pub get
+flutter run
+```
